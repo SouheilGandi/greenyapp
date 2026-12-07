@@ -128,7 +128,7 @@ Controllers stay thin and the business logic lives in services, so each service 
 | API | Node.js, Express 5 (ES modules), Mongoose, Firebase Admin SDK, jsonwebtoken, bcrypt, Multer, Nodemailer, Socket.IO |
 | AI service | Python 3.10, Flask, Ultralytics YOLO, PyTorch, OpenCV |
 | Data | MongoDB, Firebase Realtime Database |
-| Tooling | PlantUML (design diagrams), Caddy (local HTTPS reverse proxy), Python sensor simulator |
+| Tooling | Caddy (local HTTPS reverse proxy), Python sensor simulator |
 
 ## Repository structure
 
@@ -137,8 +137,7 @@ greenyapp/
 ├── mobile/        # Flutter app: mobile (farmer) and web (admin) targets
 ├── backend/       # Express REST API, Socket.IO gateway, alert engine
 ├── ai-server/     # Flask service and YOLO detectors (greenypy package)
-├── simulator/     # Pushes realistic sensor data to RTDB for local development
-└── docs/          # UML diagrams (use case, class, sequence) and model notes
+└── simulator/     # Pushes realistic sensor data to RTDB for local development
 ```
 
 ## API overview
@@ -205,7 +204,7 @@ cp core/config/users_config.example.json core/config/users_config.json
 python core/core.py
 ```
 
-Trained weights are not included. See [docs/models.md](docs/models.md).
+Trained weights and datasets are not included. To run detection, train or download a YOLO model for each plant (basil, lettuce, strawberry, tomato) and place the weights where `ai-server/Scripts/detect.py` expects them.
 
 ### 4. Sensor simulator (optional)
 
@@ -239,10 +238,6 @@ A few decisions worth explaining:
 - **Push with no polling.** The backend listens to RTDB changes and calls FCM itself, so the phone gets alerts even when the app is closed, without a polling loop.
 - **Token security.** Short-lived access tokens and rotated refresh tokens. Refresh tokens are stored server-side so they can be revoked: each refresh revokes the previous one, and logout revokes the current one. On the device, tokens are kept in secure storage.
 - **Inference as a separate service.** The YOLO models need Python and a GPU-friendly environment, so they run behind their own Flask API, and the Node backend proxies requests to it. Each plant has its own model, picked by a detector factory.
-
-## Design documents
-
-The PlantUML sources for the use case, class and sequence diagrams of the authentication module are in [`docs/diagrams`](docs/diagrams).
 
 ## Author
 
