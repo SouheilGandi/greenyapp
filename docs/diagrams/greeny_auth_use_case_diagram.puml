@@ -1,0 +1,78 @@
+@startuml AuthUseCaseDiagram
+'── Layout & Styling ──────────────────────────────────────────────────
+left to right direction
+skinparam rectangle {
+  RoundCorner 15
+  Shadowing false
+  BackgroundColor #F8F8F8
+  BorderColor #333
+}
+skinparam usecase {
+  BorderColor #666
+  BackgroundColor #EFEFEF
+  FontSize 12
+  FontName "Arial"
+}
+skinparam actor {
+  FontSize 12
+  FontName "Arial"
+}
+
+'── Actors ────────────────────────────────────────────────────────────
+actor User
+actor "Email Service" as ES
+
+'── System Boundary ─────────────────────────────────────────────────
+rectangle "GreenyAuth System" {
+  
+  '── Authentication Sub‑system ─────────────────────────────────────
+  rectangle "Authentication" as AUTH {
+    (Login)                           as UC_Login
+    (Validate Credentials)            as UC_ValidateCred
+    (Issue Auth Token)                as UC_IssueAuth
+    (Issue Refresh Token)             as UC_IssueRefresh
+  }
+
+  '── Session Management Sub‑system ─────────────────────────────────
+  rectangle "Session Management" as SESSION {
+    (Refresh Token)                   as UC_Refresh
+    (Validate Refresh Token)          as UC_ValidateRefresh
+    (Rotate Refresh Token)            as UC_RotateRefresh
+  }
+
+  '── Password Management Sub‑system ───────────────────────────────
+  rectangle "Password Management" as PWD {
+    (Request Password Reset)          as UC_RequestReset
+    (Generate Password Reset Token)   as UC_GenerateReset
+    (Send Password Reset Email)       as UC_SendEmail
+    (Confirm Password Reset)          as UC_ConfirmReset
+    (Validate Reset Token)            as UC_ValidateReset
+    (Update Password)                 as UC_UpdatePwd
+    (Invalidate Reset Token)          as UC_InvalidateReset
+  }
+
+}
+
+'── Actor to Use Case Links ─────────────────────────────────────────
+User --> UC_Login
+User --> UC_Refresh
+User --> UC_RequestReset
+User --> UC_ConfirmReset
+ES   --> UC_SendEmail
+
+'── Include Relationships ───────────────────────────────────────────
+UC_Login       --> UC_ValidateCred       <<include>>
+UC_Login       --> UC_IssueAuth          <<include>>
+UC_Login       --> UC_IssueRefresh       <<include>>
+
+UC_Refresh     --> UC_ValidateRefresh    <<include>>
+UC_Refresh     --> UC_RotateRefresh      <<include>>
+UC_Refresh     --> UC_IssueAuth          <<include>>
+
+UC_RequestReset--> UC_GenerateReset      <<include>>
+UC_RequestReset--> UC_SendEmail          <<include>>
+
+UC_ConfirmReset--> UC_ValidateReset      <<include>>
+UC_ConfirmReset--> UC_UpdatePwd          <<include>>
+UC_ConfirmReset--> UC_InvalidateReset    <<include>>
+@enduml
