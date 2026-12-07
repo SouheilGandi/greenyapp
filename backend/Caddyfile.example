@@ -1,0 +1,11 @@
+#run the flutter web-server 
+#flutter run -d web-server --web-port 5137 --target lib/apps/web_admin/web_main.dart 
+#caddy run --config ./Caddyfile
+:5170 {
+  # All /api requests go to backend on 3000
+  @api path /api/*
+  reverse_proxy @api http://localhost:3000
+
+  # Everything else (/) goes to Flutter dev server on 5137
+  reverse_proxy http://localhost:5137
+}
