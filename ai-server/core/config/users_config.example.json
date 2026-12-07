@@ -1,0 +1,18 @@
+{
+  "users": [
+    {
+      "id": "demo-user-1",
+      "allowed_plants": [
+        "basil",
+        "lettuce"
+      ]
+    },
+    {
+      "id": "demo-user-2",
+      "allowed_plants": [
+        "tomato",
+        "strawberry"
+      ]
+    }
+  ]
+}

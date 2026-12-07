@@ -1,0 +1,18 @@
+# ---------- Core ----------
+torch>=2.0.0
+ultralytics==8.3.74
+roboflow==1.1.53
+python-dotenv==1.0.1
+filetype==1.2.0
+idna==3.7
+
+# ---------- Scientific stack (compatible together) ----------
+numpy==1.23.5
+scipy==1.10.1
+scikit-learn==1.2.2
+matplotlib==3.7.2
+pillow==10.2.0
+
+# ---------- OpenCV (pick ONE) ----------
+opencv-python==4.10.0.84
+# opencv-python-headless==4.10.0.84  # <- comment or delete this line

@@ -1,0 +1,8 @@
+{
+    "host": "0.0.0.0",
+    "port": 5000,
+    "user_config_path": "config/users_config.json",
+    "upload_root": "uploads"
+    
+  }
+  
