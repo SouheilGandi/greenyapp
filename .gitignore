@@ -1,0 +1,30 @@
+# Secrets
+.env
+.env.*
+!.env.example
+serviceAccountKey.json
+google-services.json
+GoogleService-Info.plist
+*.jks
+*.keystore
+key.properties
+# Generated / local
+node_modules/
+build/
+.dart_tool/
+.gradle/
+.idea/
+.vscode/
+.history/
+.venv/
+__pycache__/
+*.log
+uploads/
+*.zip
+# ML artifacts (not published)
+/ai-server/training_models/
+/ai-server/models/
+*.pt
+*.onnx
+*.h5
+mobile/firebase.json
